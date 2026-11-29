@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Authentication</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>User Authentication</h1>
+
+    <h2>Register</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="email" id="regEmail" placeholder="Email">
+    <input type="password" id="regPassword" placeholder="Password">
+    <button onclick="register()">Register</button>
+
+    <hr>
+
+    <h2>Login</h2>
+    <input type="email" id="loginEmail" placeholder="Email">
+    <input type="password" id="loginPassword" placeholder="Password">
+    <button onclick="login()">Login</button>
+
+    <hr>
+
+    <h2>Dashboard</h2>
+    <button onclick="dashboard()">Access Dashboard</button>
+    <button onclick="logout()">Logout</button>
+
+    <p id="message"></p>
+</div>
+
+<script>
+async function register() {
+    const response = await fetch("/register", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            username: username.value,
+            email: regEmail.value,
+            password: regPassword.value
+        })
+    });
+
+    const data = await response.json();
+    message.innerText = data.message;
+}
+
+async function login() {
+    const response = await fetch("/login", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            email: loginEmail.value,
+            password: loginPassword.value
+        })
+    });
+
+    const data = await response.json();
+    message.innerText = data.message;
+}
+
+async function dashboard() {
+    const response = await fetch("/dashboard");
+    const data = await response.json();
+    message.innerText = data.message;
+}
+
+async function logout() {
+    const response = await fetch("/logout", {method: "POST"});
+    const data = await response.json();
+    message.innerText = data.message;
+}
+</script>
+
+</body>
+</html>
